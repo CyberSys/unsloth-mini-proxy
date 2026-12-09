@@ -218,7 +218,10 @@ def refresh_active_model() -> str | None:
                     _index["models"] = _merge_models(current, active, context)
                     if not _index.get("updated_at"):
                         _index["updated_at"] = _now()
-                _save_index()
+                try:
+                    _save_index()
+                except Exception as exc:
+                    log(f"index save failed: {exc!r}")
             return active
     return None
 
@@ -596,7 +599,10 @@ def serve() -> None:
         with _index_lock:
             fallback = _normalize_model({"id": DEFAULT_MODEL})
             _index["models"] = [fallback] if fallback else []
-        _save_index()
+        try:
+            _save_index()
+        except Exception as exc:
+            log(f"fallback index save failed: {exc!r}")
     try:
         server = Server((PROXY_HOST, PROXY_PORT), Handler)
     except OSError as exc:
