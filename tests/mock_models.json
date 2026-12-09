@@ -1,0 +1,4 @@
+[
+  {"id": "test/model-1", "object": "model", "owned_by": "mock", "context_length": 32768},
+  {"id": "test/model-2", "object": "model", "owned_by": "mock", "context_length": 16384}
+]

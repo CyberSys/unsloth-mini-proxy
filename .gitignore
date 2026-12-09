@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.log
+.env
+*.env
+*.key
+unsloth_api_index.json
+unsloth_api_index.json.tmp
